@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>M/s Om Sai Krishna Enterprises – Tiles & Paver Blocks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─────────────────────────────────────────────
+       SPRITE MAP
+       gallery.png  4 cols × 4 rows  bg-size:400% 400%
+         cols: 0% | 33.33% | 66.66% | 100%
+         rows: 0% | 33.33% | 66.66% | 100%
+       img1.png     4 cols × 1 row   bg-size:400% 100%
+         cols: 0% | 33.33% | 66.66% | 100%
+    ───────────────────────────────────────────── */
+
+    :root {
+      --cream:#fdf9e7; --dark:#484641; --gold:#c9a84c;
+      --gold2:#e8c96a; --soft:#f0ead0; --border:#d5cdb0;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+
+    /* ── TOPBAR ── */
+    .topbar{background:var(--dark);color:rgba(253,249,231,.78);font-size:.8rem;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;padding:9px 64px}
+    .topbar a{color:var(--gold2);text-decoration:none}
+    .tsoc{display:flex;gap:8px}
+    .tsoc a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;color:#fff;text-decoration:none;transition:background .2s}
+    .tsoc a:hover{background:var(--gold)}
+
+    /* ── NAV ── */
+    nav{position:sticky;top:0;z-index:999;background:rgba(253,249,231,.97);backdrop-filter:blur(14px);border-bottom:1.5px solid var(--border);box-shadow:0 2px 24px rgba(72,70,65,.08);display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:76px}
+    .logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+    /* .logo-icon{width:48px;height:48px;background:var(--dark);border-radius:10px;display:grid;place-items:center;flex-shrink:0} */
+    .logo-icon{width:56px;height:56px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;overflow:hidden;background:transparent}
+    .logo-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:900;color:var(--dark);line-height:1.1}
+    .logo-sub{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+    .nav-links{display:flex;gap:28px;list-style:none}
+    .nav-links a{font-size:.82rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--dark);text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent;transition:all .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold)}
+    .nav-cta{background:var(--dark)!important;color:#fff!important;border:none!important;padding:10px 20px;border-radius:8px;font-weight:700!important;transition:background .2s!important}
+    .nav-cta:hover{background:var(--gold)!important;color:var(--dark)!important;border:none!important}
+
+    /* ── SPRITES ── */
+    .sp{background-repeat:no-repeat}
+    .g11{background-image:url('gallery.png');background-size:400% 400%;background-position:0% 0%}
+    .g12{background-image:url('gallery.png');background-size:400% 400%;background-position:33.33% 0%}
+    .g13{background-image:url('gallery.png');background-size:400% 400%;background-position:66.66% 0%}
+    .g14{background-image:url('gallery.png');background-size:400% 400%;background-position:100% 0%}
+    .g21{background-image:url('gallery.png');background-size:400% 400%;background-position:0% 33.33%}
+    .g22{background-image:url('gallery.png');background-size:400% 400%;background-position:33.33% 33.33%}
+    .g23{background-image:url('gallery.png');background-size:400% 400%;background-position:66.66% 33.33%}
+    .g24{background-image:url('gallery.png');background-size:400% 400%;background-position:100% 33.33%}
+    .g31{background-image:url('gallery.png');background-size:400% 400%;background-position:0% 66.66%}
+    .g32{background-image:url('gallery.png');background-size:400% 400%;background-position:33.33% 66.66%}
+    .g33{background-image:url('gallery.png');background-size:400% 400%;background-position:66.66% 66.66%}
+    .g34{background-image:url('gallery.png');background-size:400% 400%;background-position:100% 66.66%}
+    .g41{background-image:url('gallery.png');background-size:400% 400%;background-position:0% 100%}
+    .g42{background-image:url('gallery.png');background-size:400% 400%;background-position:33.33% 100%}
+    .g43{background-image:url('gallery.png');background-size:400% 400%;background-position:66.66% 100%}
+    .g44{background-image:url('gallery.png');background-size:400% 400%;background-position:100% 100%}
+    .i1{background-image:url('img1.png');background-size:400% 100%;background-position:0% 50%}
+    .i2{background-image:url('img1.png');background-size:400% 100%;background-position:33.33% 50%}
+    .i3{background-image:url('img1.png');background-size:400% 100%;background-position:66.66% 50%}
+    .i4{background-image:url('img1.png');background-size:400% 100%;background-position:100% 50%}
+
+    /* ── HERO ── */
+    .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background-image:url('gallery.png');background-size:400% 400%;background-position:66.66% 0%;background-repeat:no-repeat}
+    .hero-ov{position:absolute;inset:0;background:linear-gradient(110deg,rgba(72,70,65,.94) 0%,rgba(72,70,65,.75) 55%,rgba(72,70,65,.28) 100%)}
+    .hero-content{position:relative;z-index:2;max-width:700px;padding:0 80px;animation:fadeUp 1s ease both}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--dark);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:6px 18px;border-radius:50px;margin-bottom:28px}
+    .hero-badge::before{content:'';width:6px;height:6px;background:var(--dark);border-radius:50%}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,5rem);font-weight:900;color:#fff;line-height:1.08;margin-bottom:22px}
+    .hero h1 em{color:var(--gold2);font-style:normal}
+    .hero-desc{color:rgba(255,255,255,.72);font-size:1.08rem;line-height:1.78;margin-bottom:42px;max-width:520px}
+    .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+    .btn-gold{background:var(--gold);color:var(--dark);padding:15px 36px;border-radius:8px;font-weight:800;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all .25s;box-shadow:0 6px 24px rgba(201,168,76,.35)}
+    .btn-gold:hover{background:var(--gold2);transform:translateY(-3px)}
+    .btn-ghost{border:2px solid rgba(255,255,255,.35);color:#fff;padding:15px 36px;border-radius:8px;font-weight:700;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all .25s}
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+    /* thumbnail strip */
+    .hero-strip{position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;height:105px;overflow:hidden}
+    .hthumb{flex:1;position:relative;overflow:hidden;transition:flex .4s ease;cursor:pointer}
+    .hthumb:hover{flex:2.5}
+    .hthumb .sp{width:100%;height:100%}
+    .hthumb-lbl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(72,70,65,.88));color:#fff;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:20px 6px 7px;text-align:center;opacity:0;transition:opacity .3s}
+    .hthumb:hover .hthumb-lbl{opacity:1}
+
+    /* ── STATS ── */
+    .stats{background:var(--gold);display:flex}
+    .stat{flex:1;text-align:center;padding:26px 14px;border-right:1px solid rgba(72,70,65,.12)}
+    .stat:last-child{border:none}
+    .stat-n{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;color:var(--dark);display:block}
+    .stat-l{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(72,70,65,.7)}
+
+    /* ── SECTION BASE ── */
+    section{padding:96px 64px}
+    .sec-label{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+    .sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--dark);line-height:1.12;margin-bottom:14px}
+    .sec-sub{font-size:1rem;color:rgba(72,70,65,.62);line-height:1.75;margin-bottom:48px;max-width:560px}
+    .center{text-align:center}
+    .center .sec-sub{margin:0 auto 48px}
+
+    /* ══════════════════════════════
+       CATALOGUE SECTION
+    ══════════════════════════════ */
+    #catalogue{background:var(--dark)}
+    #catalogue .sec-title{color:var(--cream)}
+    #catalogue .sec-label{color:var(--gold2)}
+    #catalogue .sec-sub{color:rgba(253,249,231,.58)}
+    .cat-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+    .cat-tab{padding:11px 26px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid rgba(201,168,76,.3);background:transparent;color:rgba(253,249,231,.55);cursor:pointer;transition:all .25s}
+    .cat-tab.active,.cat-tab:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+    .cat-page{display:none}
+    .cat-page.active{display:block}
+    .cat-img-wrap{border-radius:16px;overflow:hidden;cursor:zoom-in;position:relative;border:1px solid rgba(201,168,76,.2);box-shadow:0 8px 40px rgba(0,0,0,.35)}
+    .cat-img-wrap img{width:100%;display:block;transition:transform .4s}
+    .cat-img-wrap:hover img{transform:scale(1.015)}
+    .cat-zoom-hint{position:absolute;bottom:16px;right:16px;background:rgba(72,70,65,.85);color:var(--gold2);font-size:.7rem;font-weight:700;padding:6px 14px;border-radius:50px;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px);pointer-events:none}
+
+    /* lightbox */
+    .lb{position:fixed;inset:0;background:rgba(20,19,16,.97);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+    .lb.open{display:flex}
+    .lb img{max-width:95vw;max-height:95vh;border-radius:10px;object-fit:contain;box-shadow:0 0 80px rgba(0,0,0,.6)}
+    .lb-close{position:absolute;top:20px;right:28px;font-size:2.4rem;color:#fff;cursor:pointer;line-height:1;opacity:.6;transition:opacity .2s;z-index:1}
+    .lb-close:hover{opacity:1}
+
+    /* ══════════════════════════════
+       GALLERY — CLEAN GRID
+       Row A  : 3 equal  +  1 tall (spans 2 rows)
+       Row B  : 3 equal (fills under Row A columns)
+       Row C  : 4 equal
+       Row D  : 2 wide  +  2 normal
+       Row E  : 1 wide  +  3 equal
+    ══════════════════════════════ */
+    #gallery{background:var(--soft);padding:96px 64px}
+    #gallery .sec-title{color:var(--dark)}
+
+    .gal-wrap{display:flex;flex-direction:column;gap:12px}
+
+    /* Row A+B combined into a 4-column CSS grid */
+    .gal-ab{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-template-rows:260px 260px;
+      gap:12px;
+    }
+    /* Row C */
+    .gal-c{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-template-rows:240px;
+      gap:12px;
+    }
+    /* Row D */
+    .gal-d{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 2fr;
+      grid-template-rows:250px;
+      gap:12px;
+    }
+    /* Row E */
+    .gal-e{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr;
+      grid-template-rows:250px;
+      gap:12px;
+    }
+
+    /* Item base */
+    .gi{
+      border-radius:14px;
+      overflow:hidden;
+      position:relative;
+      cursor:pointer;
+    }
+    .gi .sp{width:100%;height:100%;transition:transform .5s ease}
+    .gi:hover .sp{transform:scale(1.07)}
+    .gi-ov{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg,transparent 45%,rgba(72,70,65,.82) 100%);
+      display:flex;align-items:flex-end;padding:16px 18px;
+      opacity:0;transition:opacity .3s;
+    }
+    .gi:hover .gi-ov{opacity:1}
+    .gi-lbl{color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+
+    /* Span helpers */
+    .row-span-2{grid-row:span 2}
+
+    /* ── ABOUT ── */
+    #about{background:var(--dark);position:relative;overflow:hidden}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    #about .sec-title{color:var(--cream)}
+    #about .sec-label{color:var(--gold2)}
+    .about-text p{color:rgba(253,249,231,.68);font-size:1rem;line-height:1.82;margin-bottom:18px}
+    .about-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+    .feat{background:rgba(253,249,231,.05);border:1px solid rgba(201,168,76,.18);border-radius:12px;padding:18px 16px;transition:border-color .3s,background .3s}
+    .feat:hover{border-color:var(--gold);background:rgba(201,168,76,.08)}
+    .feat-icon{font-size:1.5rem;margin-bottom:8px}
+    .feat-t{color:var(--cream);font-weight:700;font-size:.88rem;margin-bottom:4px}
+    .feat-d{color:rgba(253,249,231,.5);font-size:.8rem;line-height:1.5}
+    .about-collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:12px}
+    .about-collage .sp{border-radius:14px;overflow:hidden}
+    .about-collage .big{grid-row:span 2}
+
+    /* ── WHY ── */
+    #why{background:var(--soft)}
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .why-card{background:var(--cream);border-radius:16px;padding:28px 22px;border:1px solid var(--border);text-align:center;transition:transform .3s,box-shadow .3s}
+    .why-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(72,70,65,.13)}
+    .why-icon{width:58px;height:58px;background:var(--dark);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.65rem;margin:0 auto 16px}
+    .why-title{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:700;color:var(--dark);margin-bottom:9px}
+    .why-text{font-size:.85rem;color:rgba(72,70,65,.62);line-height:1.65}
+
+    /* ── CONTACT ── */
+    #contact{background:var(--cream)}
+    .contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
+    .contact-cards{display:flex;flex-direction:column;gap:16px}
+    .c-card{display:flex;gap:16px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:20px 22px;border:1px solid var(--border);transition:border-color .3s,box-shadow .3s}
+    .c-card:hover{border-color:var(--gold);box-shadow:0 8px 28px rgba(72,70,65,.1)}
+    .c-icon{width:44px;height:44px;background:var(--dark);border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+    .c-label{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+    .c-val{font-size:.9rem;color:var(--dark);font-weight:500;line-height:1.6}
+    .c-form{background:var(--dark);border-radius:20px;padding:38px;box-shadow:0 20px 60px rgba(72,70,65,.2)}
+    .c-form h3{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:900;color:var(--cream);margin-bottom:6px}
+    .c-form>p{color:rgba(253,249,231,.55);font-size:.9rem;margin-bottom:26px}
+    .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .f-group{margin-bottom:16px}
+    .f-group label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(253,249,231,.5);margin-bottom:7px}
+    .f-group input,.f-group textarea,.f-group select{width:100%;padding:12px 15px;background:rgba(253,249,231,.07);border:1.5px solid rgba(253,249,231,.12);border-radius:8px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s,background .2s}
+    .f-group input::placeholder,.f-group textarea::placeholder{color:rgba(253,249,231,.28)}
+    .f-group select option{background:var(--dark)}
+    .f-group input:focus,.f-group textarea:focus,.f-group select:focus{border-color:var(--gold);background:rgba(201,168,76,.06)}
+    .f-group textarea{height:105px;resize:vertical}
+    .btn-submit{width:100%;background:var(--gold);color:var(--dark);border:none;padding:14px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+    .btn-submit:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,168,76,.35)}
+
+    /* ── MAP ── */
+    .map-wrap{height:300px;position:relative;overflow:hidden;background:var(--border);display:flex;align-items:center;justify-content:center}
+    .map-bg{position:absolute;inset:0}
+    .map-bg .sp{width:100%;height:100%;opacity:.45}
+    .map-pin{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .map-dot{width:50px;height:50px;background:var(--dark);border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(72,70,65,.4)}
+    .map-dot span{transform:rotate(45deg);font-size:1.3rem}
+    .map-lbl{background:var(--dark);color:var(--cream);font-weight:700;font-size:.86rem;padding:10px 22px;border-radius:50px}
+
+    /* ── BROCHURE ── */
+    #brochure{position:relative;overflow:hidden;text-align:center;padding:86px 64px;background:var(--dark)}
+    #brochure::before{content:'';position:absolute;inset:0;background-image:url('gallery.png');background-size:400% 400%;background-position:100% 0%;opacity:.07}
+    .brochure-inner{position:relative;max-width:640px;margin:0 auto}
+    #brochure .sec-title{color:var(--cream);margin-bottom:14px}
+    #brochure .sec-label{color:var(--gold2)}
+    #brochure p{color:rgba(253,249,231,.6);font-size:1rem;line-height:1.75;margin-bottom:36px}
+    .bro-btn{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--dark);padding:16px 38px;border-radius:8px;font-weight:800;font-size:.94rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:all .25s;box-shadow:0 8px 28px rgba(201,168,76,.3)}
+    .bro-btn:hover{background:var(--gold2);transform:translateY(-3px)}
+
+    /* ── FOOTER ── */
+    footer{background:#2d2c28;padding:58px 64px 28px}
+    .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:54px;margin-bottom:44px}
+    .foot-brand h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--cream);margin-bottom:12px}
+    .foot-brand p{color:rgba(253,249,231,.48);font-size:.87rem;line-height:1.75;max-width:300px;margin-bottom:20px}
+    .foot-soc{display:flex;gap:10px}
+    .foot-soc a{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(253,249,231,.5);font-size:.75rem;font-weight:800;text-decoration:none;transition:all .2s}
+    .foot-soc a:hover{background:var(--gold);color:var(--dark)}
+    .foot-col h4{font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+    .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .foot-col ul a{color:rgba(253,249,231,.48);font-size:.87rem;text-decoration:none;transition:color .2s}
+    .foot-col ul a:hover{color:var(--gold2)}
+    .foot-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;font-size:.78rem;color:rgba(253,249,231,.3)}
+
+    /* ── WA ── */
+    .wa{position:fixed;bottom:26px;right:26px;z-index:998;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(37,211,102,.45);text-decoration:none;transition:transform .2s}
+    .wa:hover{transform:scale(1.1)}
+    .wa svg{width:28px;height:28px;fill:#fff}
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .rd1{transition-delay:.08s}.rd2{transition-delay:.16s}.rd3{transition-delay:.24s}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px){
+      .why-grid{grid-template-columns:repeat(2,1fr)}
+      .gal-ab{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,220px)}
+      .gal-c,.gal-d,.gal-e{grid-template-columns:repeat(2,1fr);grid-template-rows:220px 220px}
+      .row-span-2{grid-row:auto}
+    }
+    @media(max-width:768px){
+      .topbar{padding:8px 20px;flex-direction:column;gap:6px;font-size:.74rem}
+      nav{padding:0 20px}.nav-links{display:none}
+      section{padding:60px 22px}
+      #catalogue{padding:60px 22px}
+      #gallery{padding:60px 22px}
+      .hero-content{padding:0 22px}.hero-strip{display:none}
+      .gal-ab,.gal-c,.gal-d,.gal-e{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+      .gal-ab .gi,.gal-d .gi,.gal-e .gi{min-height:180px}
+      .row-span-2{grid-row:auto}
+      .about-grid{grid-template-columns:1fr}.about-collage{display:none}
+      .contact-wrap{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns:1fr;gap:28px}.foot-bottom{flex-direction:column;gap:8px;text-align:center}
+      .why-grid{grid-template-columns:1fr 1fr}
+      #brochure{padding:60px 22px}.f-row{grid-template-columns:1fr}
+      .stats{flex-wrap:wrap}.stat{min-width:50%}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>📞 <a href="tel:+919999999999">+91-9040095638</a> &nbsp;·&nbsp; ✉️ <a href="mailto:info@omsaikrishna.com">bhushan_m1969@yahoo.com</a></span>
+  <div style="display:flex;align-items:center;gap:18px">
+    <span>Mon–Sat &nbsp;9 AM – 6 PM</span>
+    <div class="tsoc"><a href="#">FB</a><a href="#">IG</a><a href="#">WA</a></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#home">
+    <!-- <div class="logo-icon">
+      <svg viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="10" height="10" rx="2" fill="#c9a84c"/><rect x="15" y="1" width="10" height="10" rx="2" fill="#c9a84c" opacity=".55"/><rect x="1" y="15" width="10" height="10" rx="2" fill="#c9a84c" opacity=".55"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#c9a84c"/></svg>
+    </div> -->
+    <div class="logo-icon">
+  <img src="logo.png" alt="Om Sai Krishna Logo" style="width:56px;height:56px;object-fit:contain;"/>
+</div>
+    <div><div class="logo-name">Om Sai Krishna</div><div class="logo-sub">Enterprises</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#catalogue">Products</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#brochure" class="nav-cta">Brochure ↓</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Premium Manufacturer · Uttar Pradesh</div>
+    <h1>Quality <em>Tiles</em> &amp;<br/>Paver Blocks<br/>Built to Last</h1>
+    <p class="hero-desc">M/s Om Sai Krishna Enterprises crafts high-strength interlocking paver blocks and premium tiles for roads, driveways, pathways &amp; architectural applications — in 20+ shapes and styles.</p>
+    <div class="hero-btns">
+      <a href="#catalogue" class="btn-gold">View Products</a>
+      <a href="#contact" class="btn-ghost">Get a Free Quote</a>
+    </div>
+  </div>
+  <!-- 8-photo hover strip along bottom of hero -->
+  <div class="hero-strip">
+    <div class="hthumb"><div class="sp g11" style="width:100%;height:100%"></div><div class="hthumb-lbl">Colour Pavers</div></div>
+    <div class="hthumb"><div class="sp g12" style="width:100%;height:100%"></div><div class="hthumb-lbl">Pattern Tiles</div></div>
+    <div class="hthumb"><div class="sp g14" style="width:100%;height:100%"></div><div class="hthumb-lbl">Pathway</div></div>
+    <div class="hthumb"><div class="sp i1" style="width:100%;height:100%"></div><div class="hthumb-lbl">Square Tiles</div></div>
+    <div class="hthumb"><div class="sp i2" style="width:100%;height:100%"></div><div class="hthumb-lbl">Grass Pavers</div></div>
+    <div class="hthumb"><div class="sp g34" style="width:100%;height:100%"></div><div class="hthumb-lbl">Arch Pavers</div></div>
+    <div class="hthumb"><div class="sp g44" style="width:100%;height:100%"></div><div class="hthumb-lbl">Diamond Pavers</div></div>
+    <div class="hthumb"><div class="sp i3" style="width:100%;height:100%"></div><div class="hthumb-lbl">Tactile Tiles</div></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <!-- <div class="stat"><span class="stat-n">500+</span><span class="stat-l">Projects Done</span></div>
+  <div class="stat"><span class="stat-n">15+</span><span class="stat-l">Years Experience</span></div>
+  <div class="stat"><span class="stat-n">20+</span><span class="stat-l">Product Shapes</span></div>
+  <div class="stat"><span class="stat-n">ISI</span><span class="stat-l">BIS Certified</span></div>
+  <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Client Satisfaction</span></div> -->
+</div>
+
+<!-- ══ CATALOGUE ══ -->
+<section id="catalogue">
+  <div class="center reveal">
+    <div class="sec-label">Our Products</div>
+    <h2 class="sec-title">Browse Our Product Catalogue</h2>
+    <p class="sec-sub">Full specifications, dimensions and product variants across all our tile and paver ranges. Click any page to view in full detail.</p>
+  </div>
+  <div class="cat-tabs reveal">
+    <button class="cat-tab active"  onclick="switchCat(event,'cp1')">Tiles Catalogue</button>
+    <button class="cat-tab"         onclick="switchCat(event,'cp2')">Paver Shapes</button>
+    <button class="cat-tab"         onclick="switchCat(event,'cp3')">Interlocking Pavers</button>
+  </div>
+  <div id="cat-cp1" class="cat-page active reveal">
+    <div class="cat-img-wrap" onclick="openLb('cat1.png')">
+      <img src="cat1.png" alt="Tiles Product Catalogue" loading="lazy"/>
+      <div class="cat-zoom-hint">🔍 Click to Zoom</div>
+    </div>
+  </div>
+  <div id="cat-cp2" class="cat-page">
+    <div class="cat-img-wrap" onclick="openLb('cat2.png')">
+      <img src="cat2.png" alt="Paver Shapes Catalogue" loading="lazy"/>
+      <div class="cat-zoom-hint">🔍 Click to Zoom</div>
+    </div>
+  </div>
+  <div id="cat-cp3" class="cat-page">
+    <div class="cat-img-wrap" onclick="openLb('cat3.png')">
+      <img src="cat3.png" alt="Interlocking Pavers — M/s Om Sai Krishna" loading="lazy"/>
+      <div class="cat-zoom-hint">🔍 Click to Zoom</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox" onclick="closeLb()">
+  <span class="lb-close">✕</span>
+  <img id="lb-img" src="" alt="Catalogue"/>
+</div>
+
+<!-- ══ GALLERY — 20 real photos ══ -->
+<section id="gallery">
+  <div class="center reveal">
+    <div class="sec-label">Our Work</div>
+    <h2 class="sec-title">Gallery</h2>
+    <p class="sec-sub">Real installations across Uttar Pradesh — a testament to quality, craftsmanship and durability in every project.</p>
+  </div>
+
+  <div class="gal-wrap reveal">
+
+    <!-- ── ROW A+B: 4 col grid, col 4 spans 2 rows ── -->
+    <div class="gal-ab">
+      <!-- col1 row1 -->
+      <div class="gi">
+        <div class="sp g11" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Coloured Interlocking Pavers</span></div>
+      </div>
+      <!-- col2 row1 -->
+      <div class="gi">
+        <div class="sp g12" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Decorative Courtyard</span></div>
+      </div>
+      <!-- col3 row1 -->
+      <div class="gi">
+        <div class="sp g13" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Arched Bridge Walkway</span></div>
+      </div>
+      <!-- col4 rows 1+2 — tall feature image -->
+      <div class="gi row-span-2">
+        <div class="sp g14" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Long Paved Pathway</span></div>
+      </div>
+      <!-- col1 row2 -->
+      <div class="gi">
+        <div class="sp g21" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Institutional Building</span></div>
+      </div>
+      <!-- col2 row2 -->
+      <div class="gi">
+        <div class="sp g22" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Cross-Pattern Courtyard</span></div>
+      </div>
+      <!-- col3 row2 -->
+      <div class="gi">
+        <div class="sp g23" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Corridor Walkway</span></div>
+      </div>
+    </div>
+
+    <!-- ── ROW C: 4 equal ── -->
+    <div class="gal-c">
+      <div class="gi">
+        <div class="sp g24" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Multi-Colour Block Pattern</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp g31" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Diagonal Brick Pavers</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp g32" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Yellow Textured Tiles</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp g33" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Pink Stone Finish</span></div>
+      </div>
+    </div>
+
+    <!-- ── ROW D: wide | normal | normal | wide ── -->
+    <div class="gal-d">
+      <div class="gi">
+        <div class="sp g34" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Arch / Fan Pavers</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp g41" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Arch Paver Close-Up</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp g42" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Large Public Installation</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp g43" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Park Paving</span></div>
+      </div>
+    </div>
+
+    <!-- ── ROW E: wide + 3 normal (img1 photos) ── -->
+    <div class="gal-e">
+      <div class="gi">
+        <div class="sp g44" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Diamond / Checker Pavers</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp i1" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Square Grey Tiles</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp i2" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Grass / Lattice Pavers</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp i3" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Tactile / Accu Tiles</span></div>
+      </div>
+    </div>
+
+    <!-- ── ROW F: 4 equal — last 4 (i4 + g11/g12/g14 re-featured at larger view) ── -->
+    <div class="gal-c">
+      <div class="gi">
+        <div class="sp i4" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Yellow Concrete Tiles</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp g42" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Outdoor Plaza</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp g43" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Paved Walkway</span></div>
+      </div>
+      <div class="gi">
+        <div class="sp g41" style="width:100%;height:100%"></div>
+        <div class="gi-ov"><span class="gi-lbl">Fan Pattern Driveway</span></div>
+      </div>
+    </div>
+
+  </div><!-- /gal-wrap -->
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="sec-label">Who We Are</div>
+      <h2 class="sec-title">M/s Om Sai Krishna Enterprises</h2>
+      <p>We are a trusted manufacturer and supplier of high-quality tiles and paver blocks, proudly serving contractors, government bodies and private clients across Uttar Pradesh and the surrounding region.</p>
+      <p>Our state-of-the-art manufacturing facility uses modern machinery with rigorous quality control — ensuring every product meets the highest standards of durability and finish, in 20+ shapes and styles.</p>
+      <p>From footpaths to highways, residential to industrial — we have the expertise to deliver outstanding results at any project scale.</p>
+      <div class="about-feats">
+        <div class="feat"><div class="feat-icon">🏭</div><div class="feat-t">Modern Factory</div><div class="feat-d">Fully mechanised with quality-first processes</div></div>
+        <div class="feat"><div class="feat-icon">✅</div><div class="feat-t">ISI / BIS Standards</div><div class="feat-d">All products comply with Indian quality standards</div></div>
+        <div class="feat"><div class="feat-icon">🚚</div><div class="feat-t">Timely Delivery</div><div class="feat-d">Reliable logistics direct to your project site</div></div>
+        <div class="feat"><div class="feat-icon">💰</div><div class="feat-t">Best Pricing</div><div class="feat-d">Competitive rates, no compromise on quality</div></div>
+      </div>
+    </div>
+    <div class="about-collage reveal rd1">
+      <div class="sp g21 big" style="width:100%;height:100%;border-radius:14px"></div>
+      <div class="sp g12" style="width:100%;height:100%;border-radius:14px"></div>
+      <div class="sp g23" style="width:100%;height:100%;border-radius:14px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section id="why">
+  <div class="center reveal">
+    <div class="sec-label">Our Advantages</div>
+    <h2 class="sec-title">Why Choose Us?</h2>
+    <p class="sec-sub">Thousands of clients trust us because we deliver beyond expectations — every time.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-icon">🏆</div><div class="why-title">Premium Quality</div><p class="why-text">Strict quality checks and premium raw materials for superior strength and long-lasting finish in every product.</p></div>
+    <div class="why-card reveal rd1"><div class="why-icon">⚙️</div><div class="why-title">Custom Orders</div><p class="why-text">Need specific dimensions, colours or patterns? We accept fully customised bulk orders to match your project.</p></div>
+    <div class="why-card reveal rd2"><div class="why-icon">📦</div><div class="why-title">Bulk Supply</div><p class="why-text">Consistent large-volume supply for government projects, contractors and developers with on-time delivery.</p></div>
+    <div class="why-card reveal rd3"><div class="why-icon">🤝</div><div class="why-title">After-Sales Support</div><p class="why-text">Post-delivery technical guidance and installation support. We stand behind every product we supply.</p></div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="center reveal">
+    <div class="sec-label">Reach Out</div>
+    <h2 class="sec-title">Contact &amp; Location</h2>
+    <p class="sec-sub">Get in touch for bulk enquiries, pricing, or to schedule a factory visit. We respond within 24 hours.</p>
+  </div>
+  <div class="contact-wrap">
+     <div class="contact-cards reveal">
+      <div class="c-card"><div class="c-icon">📍</div><div><div class="c-label">Factory Address</div><div class="c-val">M/s Om Sai Krishna Enterprises<br/>Address: PLOT-725, SECTOR -32, YEIDA, GREATER NOIDA, GAUTAM
+BUDH NAGAR,<br/>UTTAR PRADESH - 203209</div></div></div>
+      <div class="c-card"><div class="c-icon">📞</div><div><div class="c-label">Phone / WhatsApp</div><div class="c-val">+91-9040095638<br/>+91-9124964400</div></div></div>
+      <div class="c-card"><div class="c-icon">✉️</div><div><div class="c-label">Email</div><div class="c-val">bhushan_m1969@yahoo.com</div></div></div>
+      <div class="c-card"><div class="c-icon">🕘</div><div><div class="c-label">Working Hours</div><div class="c-val">Mon – Sat: 9:00 AM – 6:00 PM<br/>Sunday: Closed</div></div></div>
+    </div>
+    <div class="c-form reveal rd1">
+      <h3>Send an Enquiry</h3>
+      <p>Fill in your details and we'll respond promptly.</p>
+
+      <!-- ✅ Netlify Forms: stores every submission in your Netlify dashboard
+           and sends you an email notification automatically. -->
+      <form name="enquiry" method="POST" data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="thank-you.html"
+            id="enquiryForm">
+
+        <!-- Spam protection (hidden) -->
+        <input type="hidden" name="form-name" value="enquiry"/>
+        <p style="display:none"><label>Don't fill this out: <input name="bot-field"/></label></p>
+
+        <div class="f-row">
+          <div class="f-group">
+            <label for="fname">Full Name</label>
+            <input id="fname" type="text" name="full-name" placeholder="Your full name" required/>
+          </div>
+          <div class="f-group">
+            <label for="fphone">Phone Number</label>
+            <input id="fphone" type="tel" name="phone" placeholder="+91 XXXXXXXXXX" required/>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label for="femail">Email Address</label>
+          <input id="femail" type="email" name="email" placeholder="your@email.com"/>
+        </div>
+
+        <div class="f-group">
+          <label for="fproduct">Product Interest</label>
+          <select id="fproduct" name="product">
+            <option value="">── Select a Product ──</option>
+            <optgroup label="Interlocking Pavers">
+              <option>Milano</option><option>Zig-Zag / Unipaver</option><option>Arch Paver</option>
+              <option>I-Shape / Dumble</option><option>Spoon Paver</option><option>Tri-Hex</option>
+              <option>Oxford</option><option>Moon Blossom</option><option>Bruce</option><option>Cosmic</option>
+            </optgroup>
+            <optgroup label="Floor Tiles">
+              <option>Natural Stone Finish</option><option>Plain Finish</option>
+              <option>Itching / Vermicular</option><option>Hexagonal</option><option>Grass / Lattice Paver</option>
+            </optgroup>
+            <optgroup label="Special / Tactile Tiles">
+              <option>Tactile Direction-1 / Direction-2</option><option>Pencil</option><option>Accu-Pressure</option>
+              <option>Ratti</option><option>Leo</option><option>Centro</option>
+              <option>Mini Radial</option><option>Square Bindi</option><option>16-Dabbi</option><option>Zorro</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option>General Enquiry / Multiple Products</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="f-group">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" name="message" placeholder="Tell us about your project — quantity, location, timeline..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Send Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+  <div class="map-bg"><div class="sp g43" style="width:100%;height:100%"></div></div>
+  <div class="map-pin">
+    <div class="map-dot"><span>📍</span></div>
+    <div class="map-lbl">Om Sai Krishna Enterprises · Uttar Pradesh</div>
+  </div>
+</div>
+
+<!-- BROCHURE -->
+<section id="brochure">
+  <div class="brochure-inner reveal">
+    <div class="sec-label">Downloads</div>
+    <h2 class="sec-title">Download Our Brochure</h2>
+    <p>Get our complete product catalogue with all shapes, technical specifications and pricing guide in one convenient PDF. Share with your project engineer, architect or site manager.</p>
+    <a href="CAT.pdf" class="bro-btn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
+      Download Brochure (PDF)
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <h3>Om Sai Krishna Enterprises</h3>
+      <p>A trusted manufacturer of premium tiles and paver blocks in 20+ shapes. Built with quality, delivered with trust — serving Uttar Pradesh and beyond.</p>
+      <div class="foot-soc"><a href="#">FB</a><a href="#">IG</a><a href="#">WA</a><a href="#">YT</a></div>
+    </div>
+    <div class="foot-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#catalogue">Products</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#brochure">Brochure</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Product Range</h4>
+      <ul>
+        <li><a href="#catalogue">Interlocking Pavers</a></li>
+        <li><a href="#catalogue">Floor Tiles</a></li>
+        <li><a href="#catalogue">Tactile Tiles</a></li>
+        <li><a href="#catalogue">Special Tiles</a></li>
+        <li><a href="#catalogue">Grass Pavers</a></li>
+        <li><a href="#catalogue">Hexagonal Tiles</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 M/s Om Sai Krishna Enterprises. All rights reserved.</span>
+    <span>Made with ❤️ in Uttar Pradesh, India</span>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a class="wa" href="https://wa.me/91XXXXXXXXXX" target="_blank">
+  <svg viewBox="0 0 32 32"><path d="M16 2C8.28 2 2 8.28 2 16c0 2.44.65 4.73 1.78 6.72L2 30l7.44-1.75A13.94 13.94 0 0016 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm6.88 19.38c-.29.82-1.71 1.56-2.34 1.62-.6.06-1.17.28-3.93-.82-3.3-1.3-5.42-4.66-5.58-4.87-.16-.21-1.3-1.73-1.3-3.29s.82-2.34 1.12-2.66c.29-.32.64-.4.85-.4l.62.01c.2 0 .47-.08.73.56.29.7 1 2.42 1.08 2.6.08.17.13.38.02.61-.11.23-.16.38-.32.58-.16.21-.33.46-.47.62-.15.16-.31.34-.13.65.18.31.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.44 1.5.31.16.49.13.67-.08.18-.21.78-.92 1-.23.21.71 1.35 1.34 1.63 1.51z"/></svg>
+</a>
+
+<script>
+  /* Catalogue tab switch */
+  function switchCat(e, id) {
+    document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.cat-page').forEach(p => p.classList.remove('active'));
+    e.target.classList.add('active');
+    document.getElementById('cat-' + id).classList.add('active');
+  }
+  /* Lightbox */
+  function openLb(src) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+  /* Scroll reveal */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  /* Active nav link */
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+    links.forEach(a => { a.classList.remove('active'); if (a.getAttribute('href') === '#' + cur) a.classList.add('active'); });
+  });
+
+  /* Form: show loading state on submit */
+  document.getElementById('enquiryForm').addEventListener('submit', function () {
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending…';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+  });
+</script>
+</body>
+</html>
